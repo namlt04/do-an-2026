@@ -11,7 +11,7 @@ LABEL version=$version
 ENV APT_SOURCE $apt_source
 RUN /usr/bin/apt-source.sh
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        curl jq grep tar ca-certificates \
+        curl jq grep tar ca-certificates firefox \
     && rm -rf /var/lib/apt/lists/*
 ADD $labdir/$imagedir/sys_tar/sys.tar /
 ADD $labdir/sys_$lab.tar.gz /

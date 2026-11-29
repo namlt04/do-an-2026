@@ -15,4 +15,9 @@
 		}
 		reverse_proxy webapp:8080
 	}
+
+	handle_errors 403 {
+		header Content-Type "text/html; charset=utf-8"
+		respond `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>403 Forbidden</title></head><body style="font-family:Arial,sans-serif;max-width:680px;margin:90px auto;text-align:center;color:#222"><div style="font-size:64px">&#128683;</div><h1 style="color:#c0392b;font-size:44px;margin:8px 0">403 Forbidden</h1><p style="font-size:18px">Request blocked by the Web Application Firewall.</p><p style="color:#666">OWASP Core Rule Set &middot; Coraza &mdash; this request matched an attack signature (SQLi / XSS / path traversal) and was denied before reaching the application.</p></body></html>` 403
+	}
 }
