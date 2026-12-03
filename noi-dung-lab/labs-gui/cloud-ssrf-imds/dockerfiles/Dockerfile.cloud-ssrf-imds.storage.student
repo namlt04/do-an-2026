@@ -1,0 +1,31 @@
+ARG registry
+FROM $registry/labtainer.network
+ARG lab
+ARG labdir
+ARG imagedir
+ARG user_name
+ARG password
+ARG apt_source
+ARG version
+LABEL version=$version
+ENV APT_SOURCE $apt_source
+RUN /usr/bin/apt-source.sh
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends ca-certificates wget curl python3 && \
+    rm -rf /var/lib/apt/lists/*
+RUN wget -q "https://dl.min.io/server/minio/release/linux-amd64/archive/minio.RELEASE.2024-10-13T13-34-11Z" -O /usr/local/bin/minio && \
+    wget -q "https://dl.min.io/client/mc/release/linux-amd64/archive/mc.RELEASE.2024-10-08T09-37-26Z" -O /usr/local/bin/mc && \
+    chmod +x /usr/local/bin/minio /usr/local/bin/mc
+ADD $labdir/$imagedir/sys_tar/sys.tar /
+ADD $labdir/sys_$lab.tar.gz /
+RUN useradd -ms /bin/bash $user_name
+RUN echo "$user_name:$password" | chpasswd
+RUN adduser $user_name sudo
+
+USER $user_name
+ENV HOME /home/$user_name
+ADD $labdir/$imagedir/home_tar/home.tar $HOME
+RUN rm -f $HOME/home.tar
+ADD $labdir/$lab.tar.gz $HOME
+USER root
+CMD ["/bin/bash", "-c", "exec /sbin/init --log-target=journal 3>&1"]

@@ -1,0 +1,19 @@
+[Unit]
+Description=MinIO Object Storage (fin-reports) - lab cloud-ssrf-imds (VM that)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=minio-user
+Group=minio-user
+# File /etc/default/minio chua MINIO_ROOT_USER / MINIO_ROOT_PASSWORD
+EnvironmentFile=/etc/default/minio
+ExecStart=/usr/local/bin/minio server /var/lib/minio --address ":9000" --console-address ":9001"
+Restart=on-failure
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

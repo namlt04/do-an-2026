@@ -1,0 +1,24 @@
+[Unit]
+Description=imds-mock (fake Instance Metadata Service) - lab cloud-ssrf-imds (VM that)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=imds
+Group=imds
+WorkingDirectory=/opt/imds
+Environment=WEB_IP=10.10.10.20
+Environment=CREDS_PATH=/opt/imds/creds_template.json
+Environment=LOG_PATH=/opt/imds/imds_access.log
+Environment=ROLE_NAME=finportal-import-role
+# Cong 80 la cong dac quyen -> cho phep tien trinh non-root bind cong < 1024:
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+ExecStart=/usr/bin/python3 /opt/imds/app.py
+Restart=on-failure
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

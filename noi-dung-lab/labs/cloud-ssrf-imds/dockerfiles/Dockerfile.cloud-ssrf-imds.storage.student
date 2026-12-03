@@ -1,5 +1,5 @@
 ARG registry
-FROM $registry/labtainer.network
+FROM $registry/labtainer.network2
 ARG lab
 ARG labdir
 ARG imagedir
@@ -10,8 +10,11 @@ ARG version
 LABEL version=$version
 ENV APT_SOURCE $apt_source
 RUN /usr/bin/apt-source.sh
+# Chi can python3 (cho audit-sink, dung thu vien chuan). Binary minio+mc duoc NHET
+# vao image qua sys_tar (storage/_system/usr/local/bin/{minio,mc}) - khong tai mang
+# (MinIO da go kenh phan phoi binary cong khai).
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends ca-certificates wget && \
+    apt-get install -y --no-install-recommends ca-certificates curl python3 && \
     rm -rf /var/lib/apt/lists/*
 ADD $labdir/$imagedir/sys_tar/sys.tar /
 ADD $labdir/sys_$lab.tar.gz /

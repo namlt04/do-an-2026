@@ -11,7 +11,7 @@ HOME_DIR = "/home/ubuntu"
 CREDS_PATH = os.path.join(APP_DIR, "creds_template.json")
 LOG_PATH = os.path.join(HOME_DIR, "imds_access.log")
 
-ROLE_NAME = "web-imgproxy-role"
+ROLE_NAME = "finportal-import-role"
 
 ALLOWED_SOURCES = {"172.34.0.20", "127.0.0.1"}
 
@@ -124,6 +124,9 @@ def admin_status():
 
 @app.route("/admin/enable-imdsv2", methods=["POST"])
 def admin_enable_imdsv2():
+    # Chi nhan tu nguon hop le (web chuyen tiep); client khong goi thang duoc.
+    if not check_source_allowed():
+        return jsonify(error="forbidden: admin endpoint only reachable from the instance itself"), 403
     STATE["imdsv2_required"] = True
     return jsonify(ok=True, imdsv2_required=True,
                     message="Da bat IMDSv2: GET /latest/* tu day can header X-aws-ec2-metadata-token.")
@@ -183,7 +186,7 @@ def meta_data_hostname():
     guard = metadata_guard(request.path)
     if guard is not None:
         return guard
-    return Response("web.imgproxy-portal.internal", mimetype="text/plain")
+    return Response("finportal.web.internal", mimetype="text/plain")
 
 
 @app.route("/latest/meta-data/iam/security-credentials/")

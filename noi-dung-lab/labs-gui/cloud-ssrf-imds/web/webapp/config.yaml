@@ -1,0 +1,18 @@
+# FinPortal - cau hinh chong SSRF cho phan he "Nhap chung tu"
+#
+# MAC DINH (co the khai thac - Nhiem vu 1..3): ssrf_protection: false
+#   -> /import?document_url=... tai BAT KY dia chi nao, ke ca noi bo/link-local (IMDS gia).
+#
+# Nhiem vu 4: POST /admin/harden dat ssrf_protection: true (ghi de file nay). Khi do
+#   /import chi cho phep host trong allow_hosts; moi dich khac bi tu choi (HTTP 403).
+ssrf_protection: false
+
+allow_hosts:
+  - "files.doitac.example"
+
+deny_cidrs:
+  - "127.0.0.0/8"
+  - "169.254.0.0/16"
+  - "10.0.0.0/8"
+  - "172.16.0.0/12"
+  - "192.168.0.0/16"

@@ -7,9 +7,10 @@ outdir="$homedir/$destdir/.local/result"
 mkdir -p "$outdir"
 
 case "$destdir" in
-  *web*)    for k in discover_ssrf steal_via_ssrf harden_blocks_ssrf; do [ -f "$outdir/$k.ok" ] || echo NO > "$outdir/$k.ok"; done ;;
-  *imds*)   [ -f "$outdir/imdsv2_enforced.ok" ] || echo NO > "$outdir/imdsv2_enforced.ok" ;;
-  *client*) for k in loot_accesskey remediation_ok; do [ -f "$outdir/$k.ok" ] || echo NO > "$outdir/$k.ok"; done ;;
+  *web*)     for k in discover_ssrf steal_via_ssrf harden_blocks_ssrf; do [ -f "$outdir/$k.ok" ] || echo NO > "$outdir/$k.ok"; done ;;
+  *imds*)    [ -f "$outdir/imdsv2_enforced.ok" ] || echo NO > "$outdir/imdsv2_enforced.ok" ;;
+  *storage*) [ -f "$outdir/flag_downloaded.ok" ] || echo NO > "$outdir/flag_downloaded.ok" ;;
+  *client*)  for k in loot_accesskey remediation_ok; do [ -f "$outdir/$k.ok" ] || echo NO > "$outdir/$k.ok"; done ;;
 esac
 
 if [[ "$destdir" == *"web"* ]] && [ -f "fetch.log" ]; then
@@ -33,6 +34,13 @@ if [[ "$destdir" == *"imds"* ]] && [ -f "imds_access.log" ]; then
     if grep -q '"status": 401' imds_access.log && \
        grep -q '"has_valid_token": true' imds_access.log; then
         echo "YES" > "$outdir/imdsv2_enforced.ok"
+    fi
+fi
+
+if [[ "$destdir" == *"storage"* ]] && [ -f "minio_audit.log" ]; then
+    # Bang chung phia server: co GetObject len flag.txt, status 200.
+    if grep GetObject minio_audit.log | grep 'flag.txt' | grep -q '"status": 200'; then
+        echo "YES" > "$outdir/flag_downloaded.ok"
     fi
 fi
 

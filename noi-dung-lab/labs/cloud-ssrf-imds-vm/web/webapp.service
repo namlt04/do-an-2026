@@ -1,0 +1,23 @@
+[Unit]
+Description=imgproxy-portal webapp (SSRF demo) - lab cloud-ssrf-imds (VM that)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=webapp
+Group=webapp
+WorkingDirectory=/opt/webapp
+Environment=WEB_PORT=8080
+Environment=IMDS_IP=10.10.10.40
+Environment=IMDS_BASE=http://10.10.10.40
+Environment=CONFIG_PATH=/opt/webapp/config.yaml
+Environment=LOG_PATH=/opt/webapp/fetch.log
+ExecStart=/usr/bin/python3 /opt/webapp/app.py
+Restart=on-failure
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
