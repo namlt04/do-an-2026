@@ -59,14 +59,17 @@ Mỗi bài là một thư mục cấu trúc cố định. Các "nguyên liệu" 
 
 ## 5. Báo cáo đồ án chính
 
-`bao-cao-do-an/Bao-cao-do-an-tot-nghiep.docx` — **4 chương, ~80 trang**, dựng trên `Mẫu.docx` (giữ bìa + style BTL-* + 3 field mục lục TOC).
+`bao-cao-do-an/Bao-cao-do-an-tot-nghiep.docx` — **theo MẪU CHUẨN MỚI `mau_chuan.docx`** (style `CTDT-*`, Times New Roman 14pt, A4), **88 trang** (cập nhật 2026-12-06). Bản theo mẫu cũ (`Mẫu.docx`, style `BTL-*`) còn trong git ở commit `3e716ef`.
 
-- **Chương 1** Mở đầu · **Chương 2** Tổng quan DevOps/DevSecOps/Labtainer.
-- **Chương 3** Phân tích, thiết kế VÀ xây dựng: thiết kế chung + "chuỗi công việc kỹ sư DevOps" + "Khung chung" (vai trò các loại file) + **từng bài** (mục tiêu/kịch bản, môi trường/tiêu chí chấm, **Nguyên liệu = ẢNH chụp file thật trên VM**, giải pháp kỹ thuật).
-- **Chương 4** Báo cáo thực hiện từng bài: chỉ các bước thực hiện + ảnh thao tác/checkwork.
-- **KHÔNG** có Lời cam đoan (chủ dự án đã bỏ). Tiêu đề rút gọn: "NGHIÊN CỨU, XÂY DỰNG BỘ BÀI THỰC HÀNH CHO HỌC PHẦN NHẬP MÔN DEVOPS".
+- **Bìa**: "ĐỀ TÀI: NGHIÊN CỨU VÀ XÂY DỰNG CÁC BÀI LAB CHO MÔN HỌC NHẬP MÔN DEVOPS TRÊN NỀN TẢNG LABTAINER" (tên do chủ dự án tự sửa trên bìa ngày 3/12; câu nêu tên đề tài trong Mở đầu đã thống nhất theo). File `Bao-cao-phan-cong-nhom.docx` vẫn dùng tên cũ "Nghiên cứu, xây dựng bộ bài thực hành…".
+- **Phần đầu (số trang La Mã)**: Phân công nhiệm vụ nhóm + Nhóm tự đánh giá (lấy từ `Bao-cao-phan-cong-nhom.docx`; KHÔNG đưa "Nhật ký họp nhóm" vì mẫu không có) → Lời cam đoan (nguyên văn mẫu) → Lời cám ơn (+ khối chữ ký) → Mục lục → Danh mục hình (94) → Danh mục bảng biểu (21) → Danh mục từ viết tắt (24).
+- **Mục 2.4 Lộ trình độ khó** dùng **4 mức, KHÔNG kèm tên gọi** (chủ dự án yêu cầu bỏ "Cơ bản/Trung bình/Nâng cao/Chuyên sâu"): Mức 1 = bài 1–2, Mức 2 = 3–5, Mức 3 = 6–8, Mức 4 = 9–10 (khớp "Mức độ: x/4" trong 10 hướng dẫn SV). Có Bảng tiêu chí phân mức (môi trường/nhiệm vụ + mức hỗ trợ: bài 1–5 dùng "Gợi ý", 6–10 dùng "Hướng tiếp cận") và Hình lộ trình 4 màu (`roadmap2.js`, sửa bằng `edit-24.js`). Mục 2.3 đối chiếu đề cương giữ nguyên ●/○. **Còn lệch:** slide (slide 16, 21) vẫn 5 cấp có tên; 10 hướng dẫn vẫn ghi kèm tên "(Cơ bản)…".
+- **MỞ ĐẦU** (không đánh số chương; mục con là đoạn in đậm: Lý do chọn đề tài, Mục tiêu, Đối tượng và phạm vi của đề tài, Phương pháp, Tóm tắt nội dung đồ án).
+- **Chương 1** Tổng quan DevOps/DevSecOps/Labtainer · **Chương 2** Phân tích, thiết kế VÀ xây dựng (thiết kế chung + chuỗi công việc + khung chung + **từng bài**: mục tiêu, môi trường/tiêu chí chấm, **Cấu hình = ảnh chụp file thật trên VM**, giải pháp kỹ thuật; mục Đóng gói & phân phối) · **Chương 3** Báo cáo thực hiện từng bài (bước làm + ảnh). Cuối mỗi chương là "Kết chương".
+- **KẾT LUẬN** (mục con in đậm: Các kết quả đạt được, Các hạn chế của đồ án, Hướng phát triển) → **TÀI LIỆU THAM KHẢO** → **KẾT QUẢ KIỂM TRA ĐẠO VĂN TRÊN TURNITIN.COM** (còn để trống, SV tự dán ảnh sau).
+- Chú thích hình dạng "Hình N - …", bảng "Bảng N. …" (số tự sinh từ style).
 
-**Script dựng báo cáo** (ở scratchpad của phiên, không nằm trong repo — dựng lại khi cần): `build-report.js` ghép `md/*.md` + ảnh trong `fig/` vào `Mẫu.docx` bằng JSZip; `word-update.ps1` (Word COM) cập nhật mục lục + xuất PDF; `trim-mat.js` cắt sát nội dung ảnh terminal. Ảnh nguyên liệu Ch3 chụp qua **noVNC** trên VM (`cat` từng file cấu hình rồi `import -window`, font thu nhỏ).
+**Script** (ở scratchpad của phiên, không nằm trong repo): `convert-mau.js` (JSZip) lấy `mau_chuan.docx` làm nền, chèn bìa/phân công từ file phân công và toàn bộ nội dung từ báo cáo cũ (đổi style `BTL-*`→`CTDT-*`, Mở đầu thành mục không số, lùi số chương, chép ảnh/rels); `word-update2.ps1` (Word COM) cập nhật Mục lục + **TablesOfFigures** (danh mục hình/bảng của mẫu là TOC có `\c`, phải update riêng) + xuất PDF. Bản cũ hơn dựng từ md: `build-report.js`. Ảnh cấu hình chụp qua **noVNC** trên VM (`cat` từng file rồi `import -window`), cắt bằng `trim-mat.js`. Sửa nội dung về sau nên sửa **trực tiếp trên docx bằng Word** (chủ dự án hay chỉnh tay), không dựng lại từ md cũ.
 
 ## 6. Môi trường máy ảo (VM)
 
@@ -87,13 +90,15 @@ Mỗi bài là một thư mục cấu trúc cố định. Các "nguyên liệu" 
 
 ## 8. Trạng thái hiện tại & việc còn lại
 
-**Đã xong:** 10 lab PASS 2 chiều; báo cáo đồ án chính (commit `9311c4d`); slide; 10 docx hướng dẫn; ảnh terminal/GUI/nguyên liệu.
+**Đã xong (cập nhật 2026-12):**
+- **Build + test lại 10 lab trên lab24 (Ubuntu 24.04, Docker 27)** từ nguồn đầy đủ máy `.144` → **10/10 PASS 2 chiều**. Lý do dùng `.144`: repo git **thiếu binary lớn** (minio/mc…), mất bit +x & thư mục rỗng (`public/`) nên không build trực tiếp được. Khác biệt môi trường U24.04: build bằng `rebuild` (KHÔNG `labtainer` — nó đòi pull image), set `DISPLAY=:0` (máy không X), chạy solver `docker exec -u ubuntu <lab>.<grade>.student bash /tmp/solver.sh </dev/null` (KHÔNG pipe qua stdin — nikto của waf ăn mất script).
+- **Phân phối 2 kênh (auto-pull):** (a) 10 tar nhỏ (chỉ source) → repo public **github.com/namlt04/introduction_to_devops** (commit "init repo", không co-author); (b) 25 image (có binary) → **Docker Hub `namlt04`** (public). Mỗi `start.config` thêm `REGISTRY namlt04` + `BASE_REGISTRY labtainers`, image gắn label `base` → SV `imodule <link raw .tar>` rồi `labtainer <bài>` là **tự pull image, không cần build**. Đã test đầu-cuối. Tổng hợp link: `LINK-IMODULE.md`.
+- Ghi **link imodule** vào mục "Khởi động bài lab" của 10 docx hướng dẫn SV + xuất PDF; thêm mục "Đóng gói & phân phối" vào báo cáo (Ch3). Đã push `do-an-2026` (commit gần nhất `ed2c63c`). (Báo cáo chính: `9311c4d`; slide; ảnh terminal/GUI/nguyên liệu.)
 
-**Còn tồn (cần làm tiếp):**
-- `imodule/devops-waf-crs.tar` và `devops-supplychain-sca.tar` **đã cũ so với mã nguồn** sau khi sửa Caddyfile (trang 403) + thêm `X11 YES`/Firefox → **cần đóng gói lại tar** trước khi phân phối.
-- `noi-dung-lab/labs-gui/` chưa đồng bộ thay đổi hybrid GUI của bài 4/6/8.
-- Docx hướng dẫn một số bài chưa cập nhật bước Firefox.
-- Thư mục `noi-dung-lab/labs/cloud-*` và `imodule/cloud-*.tar` là nhánh công việc song song (bản cloud-/dso- cũ) — có thể đang được chỉnh ở phiên/công việc khác; **không trộn lẫn với bản `devops-*`**.
+- **Báo cáo đã chuyển sang mẫu chuẩn mới `mau_chuan.docx` (2026-12-06)** — đủ Phân công, Tự đánh giá, Lời cam đoan; xem mục 5. Làm hoàn toàn trên Windows (Node + JSZip + Word COM), không cần VM. **Còn lại: SV tự chạy Turnitin và dán ảnh kết quả vào mục cuối.**
+
+**Còn tồn khác:**
+- `noi-dung-lab/labs-gui/` và các thư mục `cloud-*`/`dso-*`, `imodule/cloud-*.tar` là nhánh công việc song song (bản cũ) — **không trộn lẫn với bản `devops-*`**.
 
 ## 9. Quy ước
 
